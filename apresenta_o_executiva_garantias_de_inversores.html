@@ -1,0 +1,1271 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apresentação Executiva — Garantias de Inversores | Sou Energy</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              950: '#061224',
+              900: '#0B1F3A',
+              800: '#122E54',
+            },
+            royal: {
+              600: '#1D4ED8',
+              700: '#1E40AF',
+            },
+            solar: {
+              400: '#38BDF8',
+              500: '#0EA5E9',
+              600: '#0284C7',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Configurações de base e transições de slides */
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #0B1F3A;
+      color: #0F172A;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .slide-panel {
+      display: none;
+      animation: slideFadeIn 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .slide-panel.active {
+      display: flex;
+    }
+
+    @keyframes slideFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.992);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Padrão técnico sutil de engenharia no fundo */
+    .bg-grid-pattern {
+      background-image: radial-gradient(rgba(14, 165, 233, 0.14) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    .bg-grid-light {
+      background-image: radial-gradient(rgba(11, 31, 58, 0.06) 1px, transparent 1px);
+      background-size: 22px 22px;
+    }
+
+    /* Interatividade SVG */
+    .donut-segment {
+      transition: transform 0.25s ease, opacity 0.25s ease, filter 0.25s ease;
+      transform-origin: 130px 130px;
+      cursor: pointer;
+    }
+
+    .donut-segment:hover, .donut-segment.highlighted {
+      transform: scale(1.045);
+      filter: drop-shadow(0 6px 12px rgba(11, 31, 58, 0.22));
+    }
+
+    .bar-group {
+      cursor: pointer;
+      transition: opacity 0.2s ease;
+    }
+
+    .bar-rect {
+      transition: all 0.25s ease;
+    }
+
+    .bar-group:hover .bar-rect {
+      filter: brightness(1.08);
+    }
+
+    /* Barra de rolagem discreta */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.4);
+      border-radius: 9999px;
+    }
+
+    /* Suporte completo a Impressão / Exportação em PDF */
+    @media print {
+      @page {
+        size: A4 landscape;
+        margin: 8mm;
+      }
+
+      body {
+        background: #FFFFFF !important;
+        overflow: visible !important;
+      }
+
+      #top-chrome, #bottom-chrome, #chart-tooltip {
+        display: none !important;
+      }
+
+      #deck-viewport {
+        padding: 0 !important;
+        height: auto !important;
+        min-height: auto !important;
+        display: block !important;
+      }
+
+      .slide-panel {
+        display: flex !important;
+        opacity: 1 !important;
+        transform: none !important;
+        animation: none !important;
+        page-break-after: always;
+        break-after: page;
+        min-height: 185mm !important;
+        max-height: none !important;
+        box-shadow: none !important;
+        border: 1px solid #CBD5E1 !important;
+        margin-bottom: 10mm;
+        border-radius: 12px !important;
+      }
+
+      .slide-panel:last-child {
+        page-break-after: auto;
+        break-after: auto;
+        margin-bottom: 0;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between bg-navy-950 select-none sm:select-auto">
+
+  <!-- Barra Superior de Controle e Progresso -->
+  <header id="top-chrome" class="sticky top-0 z-40 bg-navy-900/95 backdrop-blur-md border-b border-slate-800/80 text-white">
+    <!-- Barra de Progresso -->
+    <div class="w-full h-1 bg-slate-800">
+      <div id="progress-bar" class="h-full bg-gradient-to-r from-royal-600 via-solar-500 to-cyan-300 transition-all duration-300" style="width: 16.66%;"></div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
+      <!-- Identificação Institucional -->
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-royal-600 to-solar-500 flex items-center justify-center shadow-lg shadow-solar-500/20">
+          <!-- Ícone Técnico Inversor / Energia -->
+          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-display font-bold text-sm sm:text-base tracking-tight text-white">SOU ENERGY</span>
+            <span class="hidden sm:inline-block text-xs px-2 py-0.5 rounded-full bg-solar-500/15 text-solar-400 border border-solar-500/30 font-medium">
+              Garantias • Inversores
+            </span>
+          </div>
+          <p class="text-[11px] text-slate-400 hidden md:block">Relatório Analítico e Gerencial de Pós-Venda</p>
+        </div>
+      </div>
+
+      <!-- Seletor Rápido de Slides (Pills) -->
+      <nav aria-label="Navegação rápida de slides" class="hidden lg:flex items-center gap-1.5 bg-navy-950/80 p-1 rounded-xl border border-slate-800">
+        <button onclick="goToSlide(0)" data-nav-pill="0" class="nav-pill px-3 py-1.5 rounded-lg text-xs font-medium transition-all">1. Capa</button>
+        <button onclick="goToSlide(1)" data-nav-pill="1" class="nav-pill px-3 py-1.5 rounded-lg text-xs font-medium transition-all">2. Resumo</button>
+        <button onclick="goToSlide(2)" data-nav-pill="2" class="nav-pill px-3 py-1.5 rounded-lg text-xs font-medium transition-all">3. Fabricantes</button>
+        <button onclick="goToSlide(3)" data-nav-pill="3" class="nav-pill px-3 py-1.5 rounded-lg text-xs font-medium transition-all">4. Top 5 Causas</button>
+        <button onclick="goToSlide(4)" data-nav-pill="4" class="nav-pill px-3 py-1.5 rounded-lg text-xs font-medium transition-all">5. Diagnóstico</button>
+        <button onclick="goToSlide(5)" data-nav-pill="5" class="nav-pill px-3 py-1.5 rounded-lg text-xs font-medium transition-all">6. Evolução</button>
+      </nav>
+
+      <!-- Ações Rápidas: Imprimir/PDF e Tela Cheia -->
+      <div class="flex items-center gap-2">
+        <button onclick="window.print()" title="Imprimir ou Salvar em PDF" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-200 text-xs font-medium border border-slate-700/80 transition-colors cursor-pointer">
+          <svg class="w-4 h-4 text-solar-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+          </svg>
+          <span class="hidden sm:inline">PDF / Imprimir</span>
+        </button>
+
+        <button id="fullscreen-btn" onclick="toggleFullscreen()" title="Alternar Modo Tela Cheia" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-royal-600 hover:bg-royal-700 text-white text-xs font-semibold shadow-md shadow-royal-600/25 transition-colors cursor-pointer">
+          <svg id="fs-icon-expand" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
+          </svg>
+          <svg id="fs-icon-compress" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 9V4.5M9 9H4.5M9 9L3.75 3.75M9 15v4.5M9 15H4.5M9 15l-5.25 5.25M15 9h4.5M15 9V4.5M15 9l5.25-5.25M15 15h4.5M15 15v4.5m0-4.5l5.25 5.25" />
+          </svg>
+          <span id="fs-label" class="hidden sm:inline">Modo Tela Cheia</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Área Principal do Deck de Slides -->
+  <main id="deck-viewport" class="flex-1 flex items-center justify-center px-3 sm:px-6 py-4 sm:py-6">
+    <div class="w-full max-w-7xl">
+
+      <!-- ===================================================================== -->
+      <!-- SLIDE 1: CAPA EXECUTIVA                                               -->
+      <!-- ===================================================================== -->
+      <section data-slide="0" class="slide-panel active flex-col justify-between min-h-[540px] lg:min-h-[610px] rounded-3xl bg-gradient-to-br from-navy-900 via-navy-950 to-[#071933] bg-grid-pattern text-white p-6 sm:p-10 lg:p-14 border border-slate-800 shadow-2xl relative overflow-hidden">
+        <!-- Elementos decorativos geométricos -->
+        <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-royal-600/20 blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-28 -left-20 w-80 h-80 rounded-full bg-solar-500/15 blur-3xl pointer-events-none"></div>
+
+        <!-- Topo da Capa -->
+        <div class="relative z-10 flex flex-wrap items-center justify-between gap-4">
+          <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-sm border border-white/15">
+            <span class="w-2.5 h-2.5 rounded-full bg-solar-400 animate-pulse"></span>
+            <span class="text-xs sm:text-sm font-semibold tracking-wide text-slate-100">Sou Energy • Suporte Técnico &amp; Pós-Venda</span>
+          </div>
+
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-solar-500/15 border border-solar-400/30 text-solar-300 text-xs sm:text-sm font-medium">
+            <svg class="w-4 h-4 text-solar-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+            <span>Período Analisado: <strong>Abril a Novembro de 2026</strong></span>
+          </div>
+        </div>
+
+        <!-- Conteúdo Central da Capa -->
+        <div class="relative z-10 my-8 lg:my-10 max-w-4xl">
+          <div class="inline-block text-xs font-bold uppercase tracking-widest text-solar-400 mb-3">
+            Apresentação Executiva de Indicadores
+          </div>
+          <h1 class="font-display text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.12] text-white mb-5">
+            Relatório Analítico e Gerencial de Garantias
+          </h1>
+          <p class="text-lg sm:text-2xl text-slate-300 font-normal leading-relaxed max-w-3xl">
+            Análise Consolidada de Atendimentos — <span class="text-solar-400 font-semibold">Linha de Inversores</span>
+          </p>
+        </div>
+
+        <!-- Cards de Destaque Rápido na Capa -->
+        <div class="relative z-10 grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
+          <!-- Card 1 -->
+          <div class="rounded-2xl bg-white/[0.06] backdrop-blur-md border border-white/10 p-5 flex items-center gap-4 hover:bg-white/[0.09] transition-colors">
+            <div class="w-12 h-12 rounded-2xl bg-royal-600/30 border border-royal-400/30 flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6 text-solar-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
+            </div>
+            <div>
+              <div class="font-display text-2xl sm:text-3xl font-extrabold text-white">78 Chamados</div>
+              <div class="text-xs sm:text-sm text-slate-300 font-medium">De Inversores Consolidados</div>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="rounded-2xl bg-white/[0.06] backdrop-blur-md border border-white/10 p-5 flex items-center gap-4 hover:bg-white/[0.09] transition-colors">
+            <div class="w-12 h-12 rounded-2xl bg-solar-500/25 border border-solar-400/30 flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6 text-solar-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+              </svg>
+            </div>
+            <div>
+              <div class="font-display text-2xl sm:text-3xl font-extrabold text-white">3 Linhas Principais</div>
+              <div class="text-xs sm:text-sm text-slate-300 font-medium">Canadian Solar, Solis e SMA</div>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="rounded-2xl bg-white/[0.06] backdrop-blur-md border border-white/10 p-5 flex items-center gap-4 hover:bg-white/[0.09] transition-colors">
+            <div class="w-12 h-12 rounded-2xl bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+              </svg>
+            </div>
+            <div>
+              <div class="font-display text-2xl sm:text-3xl font-extrabold text-white">100% Foco</div>
+              <div class="text-xs sm:text-sm text-slate-300 font-medium">Exclusivo em Inversores</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- SLIDE 2: RESUMO EXECUTIVO (VISÃO GERAL)                               -->
+      <!-- ===================================================================== -->
+      <section data-slide="1" class="slide-panel flex-col justify-between min-h-[540px] lg:min-h-[610px] rounded-3xl bg-white bg-grid-light p-6 sm:p-10 lg:p-12 border border-slate-200 shadow-2xl">
+        <!-- Cabeçalho do Slide -->
+        <div class="flex flex-wrap items-end justify-between gap-4 border-b border-slate-200 pb-4 mb-6">
+          <div>
+            <span class="inline-block text-xs font-bold uppercase tracking-wider text-royal-600 mb-1">01 • Visão Geral Consolidada</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-navy-900">Resumo Executivo</h2>
+          </div>
+          <span class="text-xs font-medium text-slate-500 bg-slate-100 px-3 py-1.5 rounded-full border border-slate-200">
+            Base Consolidada: 3 Abas de Atendimento (Abr–Nov/2026)
+          </span>
+        </div>
+
+        <!-- Linha de KPI Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+          <!-- KPI Total -->
+          <div class="rounded-2xl bg-navy-900 text-white p-5 shadow-lg relative overflow-hidden">
+            <div class="absolute right-3 top-3 opacity-15">
+              <svg class="w-12 h-12" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+              </svg>
+            </div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-solar-400 mb-1">Chamados Totais</p>
+            <div class="font-display text-4xl font-extrabold mb-1">78</div>
+            <span class="inline-block text-xs px-2.5 py-0.5 rounded-full bg-solar-500/20 text-solar-300 font-medium">100% Inversores</span>
+          </div>
+
+          <!-- KPI Canadian -->
+          <div class="rounded-2xl bg-slate-50 border border-slate-200 p-5 border-l-4 border-l-navy-900">
+            <div class="flex items-center justify-between mb-1">
+              <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Canadian Solar</p>
+              <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-navy-900/10 text-navy-900">48,7%</span>
+            </div>
+            <div class="font-display text-4xl font-extrabold text-navy-900 mb-1">38</div>
+            <p class="text-xs text-slate-600">Maior volume absoluto do período</p>
+          </div>
+
+          <!-- KPI Solis -->
+          <div class="rounded-2xl bg-slate-50 border border-slate-200 p-5 border-l-4 border-l-royal-600">
+            <div class="flex items-center justify-between mb-1">
+              <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Inversores Solis</p>
+              <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-royal-600/10 text-royal-600">34,6%</span>
+            </div>
+            <div class="font-display text-4xl font-extrabold text-royal-600 mb-1">27</div>
+            <p class="text-xs text-slate-600">Forte concentração em Out–Nov/26</p>
+          </div>
+
+          <!-- KPI SMA -->
+          <div class="rounded-2xl bg-slate-50 border border-slate-200 p-5 border-l-4 border-l-solar-500">
+            <div class="flex items-center justify-between mb-1">
+              <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Inversores SMA</p>
+              <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-solar-500/15 text-solar-600">16,7%</span>
+            </div>
+            <div class="font-display text-4xl font-extrabold text-solar-600 mb-1">13</div>
+            <p class="text-xs text-slate-600">Trocas equivalentes e prazos</p>
+          </div>
+        </div>
+
+        <!-- Destaques & Pontos de Atenção -->
+        <div>
+          <h3 class="font-display text-sm font-bold uppercase tracking-wider text-slate-500 mb-3 flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-royal-600"></span>
+            Principais Destaques &amp; Pontos de Atenção
+          </h3>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <!-- Destaque 1 -->
+            <div class="rounded-2xl bg-gradient-to-b from-slate-50 to-white border border-slate-200 p-5 shadow-sm">
+              <div class="w-10 h-10 rounded-xl bg-navy-900 text-solar-400 flex items-center justify-center mb-3">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                </svg>
+              </div>
+              <h4 class="font-display font-bold text-base text-navy-900 mb-1.5">Gargalo Documental e Fiscal</h4>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Alta incidência de exigências de <strong>NF de compra/importação</strong>, 2ª via e vinculação de <strong>Número de Série (S/N)</strong> via Carta de Correção (CCe).
+              </p>
+            </div>
+
+            <!-- Destaque 2 -->
+            <div class="rounded-2xl bg-gradient-to-b from-slate-50 to-white border border-slate-200 p-5 shadow-sm">
+              <div class="w-10 h-10 rounded-xl bg-royal-600 text-white flex items-center justify-center mb-3">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </div>
+              <h4 class="font-display font-bold text-base text-navy-900 mb-1.5">Divergência de Prazos e Recusas</h4>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Conflitos entre prazos de fábrica (ex.: <strong>5 anos da fabricação</strong>) e expectativa do integrador (prazos estendidos / regra +90 dias), exigindo intermediação interna.
+              </p>
+            </div>
+
+            <!-- Destaque 3 -->
+            <div class="rounded-2xl bg-gradient-to-b from-slate-50 to-white border border-slate-200 p-5 shadow-sm">
+              <div class="w-10 h-10 rounded-xl bg-solar-500 text-white flex items-center justify-center mb-3">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
+                </svg>
+              </div>
+              <h4 class="font-display font-bold text-base text-navy-900 mb-1.5">Substituições e Logística</h4>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Casos aprovados com troca por modelos alternativos (<strong>Solplanet, Huawei, Auxsol</strong>), logística reversa/descarte sem coleta e tratativas de ajuda de custo.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- SLIDE 3: ANÁLISE POR FABRICANTE / LINHA DE INVERSORES                 -->
+      <!-- ===================================================================== -->
+      <section data-slide="2" class="slide-panel flex-col justify-between min-h-[540px] lg:min-h-[610px] rounded-3xl bg-white bg-grid-light p-6 sm:p-10 lg:p-12 border border-slate-200 shadow-2xl">
+        <!-- Cabeçalho -->
+        <div class="flex flex-wrap items-end justify-between gap-4 border-b border-slate-200 pb-4 mb-6">
+          <div>
+            <span class="inline-block text-xs font-bold uppercase tracking-wider text-royal-600 mb-1">02 • Participação por Fabricante</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-navy-900">Análise por Linha de Inversores</h2>
+          </div>
+          <span class="text-xs text-slate-500">Passe o mouse ou toque no gráfico para inspecionar</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center flex-1">
+          <!-- Coluna Esquerda: Gráfico Donut Interativo -->
+          <div class="lg:col-span-5 flex flex-col items-center justify-center bg-slate-50/90 rounded-2xl border border-slate-200/90 p-5">
+            <div class="relative w-[260px] h-[260px]">
+              <svg id="donut-chart" viewBox="0 0 260 260" class="w-full h-full overflow-visible">
+                <!-- Trilho base -->
+                <circle cx="130" cy="130" r="88" fill="none" stroke="#E2E8F0" stroke-width="34" />
+                <!-- Segmentos injetados via JS -->
+                <g id="donut-segments"></g>
+              </svg>
+              <!-- Centro do Donut -->
+              <div id="donut-center" class="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none px-6">
+                <span id="donut-center-label" class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Total Geral</span>
+                <span id="donut-center-value" class="font-display text-4xl font-extrabold text-navy-900 leading-tight">78</span>
+                <span id="donut-center-sub" class="text-xs font-semibold text-royal-600">100% Inversores</span>
+              </div>
+            </div>
+
+            <!-- Legenda Interativa -->
+            <div class="w-full mt-4 space-y-2">
+              <div onclick="highlightDonut(0)" onmouseenter="highlightDonut(0)" onmouseleave="resetDonut()" class="flex items-center justify-between px-3 py-2 rounded-xl bg-white border border-slate-200 hover:border-navy-900 cursor-pointer transition-all">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-3.5 h-3.5 rounded-full bg-navy-900"></span>
+                  <span class="text-xs font-semibold text-slate-800">Canadian Solar</span>
+                </div>
+                <span class="text-xs font-bold text-navy-900">38 <span class="text-slate-400 font-medium">(48,7%)</span></span>
+              </div>
+
+              <div onclick="highlightDonut(1)" onmouseenter="highlightDonut(1)" onmouseleave="resetDonut()" class="flex items-center justify-between px-3 py-2 rounded-xl bg-white border border-slate-200 hover:border-royal-600 cursor-pointer transition-all">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-3.5 h-3.5 rounded-full bg-royal-600"></span>
+                  <span class="text-xs font-semibold text-slate-800">Inversores Solis</span>
+                </div>
+                <span class="text-xs font-bold text-royal-600">27 <span class="text-slate-400 font-medium">(34,6%)</span></span>
+              </div>
+
+              <div onclick="highlightDonut(2)" onmouseenter="highlightDonut(2)" onmouseleave="resetDonut()" class="flex items-center justify-between px-3 py-2 rounded-xl bg-white border border-slate-200 hover:border-solar-500 cursor-pointer transition-all">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-3.5 h-3.5 rounded-full bg-solar-500"></span>
+                  <span class="text-xs font-semibold text-slate-800">Inversores SMA</span>
+                </div>
+                <span class="text-xs font-bold text-solar-600">13 <span class="text-slate-400 font-medium">(16,7%)</span></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Coluna Direita: Tabela Executiva Comparativa -->
+          <div class="lg:col-span-7 overflow-x-auto rounded-2xl border border-slate-200 shadow-sm">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-navy-900 text-white text-xs uppercase tracking-wider">
+                  <th class="py-3.5 px-4 font-semibold">Fabricante / Linha</th>
+                  <th class="py-3.5 px-3 font-semibold text-center">Chamados</th>
+                  <th class="py-3.5 px-3 font-semibold text-center">% Total</th>
+                  <th class="py-3.5 px-4 font-semibold">Principal Motivo de Acionamento</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 text-xs sm:text-sm bg-white">
+                <!-- Linha 1: Canadian -->
+                <tr onmouseenter="highlightDonut(0)" onmouseleave="resetDonut()" class="hover:bg-slate-50 transition-colors">
+                  <td class="py-4 px-4 align-top">
+                    <div class="font-display font-bold text-navy-900">Inversores Canadian Solar</div>
+                    <div class="mt-1.5 w-full bg-slate-100 rounded-full h-1.5">
+                      <div class="bg-navy-900 h-1.5 rounded-full" style="width: 48.7%"></div>
+                    </div>
+                  </td>
+                  <td class="py-4 px-3 text-center align-top font-display font-extrabold text-base text-navy-900">38</td>
+                  <td class="py-4 px-3 text-center align-top">
+                    <span class="inline-block px-2.5 py-1 rounded-full bg-navy-900/10 text-navy-900 font-bold text-xs">48,7%</span>
+                  </td>
+                  <td class="py-4 px-4 align-top text-slate-600 leading-relaxed">
+                    Exigência/divergência de NF e vinculação de S/N (CCe), divergência de prazo de garantia, recusa da fábrica e falhas técnicas (<strong>falha de relé</strong> e erro <strong>IGFOL-F</strong>).
+                  </td>
+                </tr>
+
+                <!-- Linha 2: Solis -->
+                <tr onmouseenter="highlightDonut(1)" onmouseleave="resetDonut()" class="hover:bg-slate-50 transition-colors">
+                  <td class="py-4 px-4 align-top">
+                    <div class="font-display font-bold text-royal-600">Inversores Solis</div>
+                    <div class="text-[11px] text-slate-400 italic mt-0.5">inclui trocas para Solplanet/Huawei/Auxsol</div>
+                    <div class="mt-1.5 w-full bg-slate-100 rounded-full h-1.5">
+                      <div class="bg-royal-600 h-1.5 rounded-full" style="width: 34.6%"></div>
+                    </div>
+                  </td>
+                  <td class="py-4 px-3 text-center align-top font-display font-extrabold text-base text-royal-600">27</td>
+                  <td class="py-4 px-3 text-center align-top">
+                    <span class="inline-block px-2.5 py-1 rounded-full bg-royal-600/10 text-royal-600 font-bold text-xs">34,6%</span>
+                  </td>
+                  <td class="py-4 px-4 align-top text-slate-600 leading-relaxed">
+                    Contestação de prazo de garantia (5 vs. 10 anos), análise técnica de defeitos/alarmes (<strong>UNB_BUS</strong>, aquecimento MC4, cheiro de queimado, sem geração) e negociação de substituto.
+                  </td>
+                </tr>
+
+                <!-- Linha 3: SMA -->
+                <tr onmouseenter="highlightDonut(2)" onmouseleave="resetDonut()" class="hover:bg-slate-50 transition-colors">
+                  <td class="py-4 px-4 align-top">
+                    <div class="font-display font-bold text-solar-600">Inversores SMA</div>
+                    <div class="text-[11px] text-slate-400 italic mt-0.5">inclui menções a Solplanet / Livoltek / Usina Britacet</div>
+                    <div class="mt-1.5 w-full bg-slate-100 rounded-full h-1.5">
+                      <div class="bg-solar-500 h-1.5 rounded-full" style="width: 16.7%"></div>
+                    </div>
+                  </td>
+                  <td class="py-4 px-3 text-center align-top font-display font-extrabold text-base text-solar-600">13</td>
+                  <td class="py-4 px-3 text-center align-top">
+                    <span class="inline-block px-2.5 py-1 rounded-full bg-solar-500/15 text-solar-600 font-bold text-xs">16,7%</span>
+                  </td>
+                  <td class="py-4 px-4 align-top text-slate-600 leading-relaxed">
+                    Aprovação/análise técnica para troca ou substituição (<strong>Solplanet/Huawei</strong>), garantia não localizada/fora de prazo e direcionamento ao suporte direto da fabricante.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- SLIDE 4: TOP 5 CAUSAS E MOTIVOS RECORRENTES                           -->
+      <!-- ===================================================================== -->
+      <section data-slide="3" class="slide-panel flex-col justify-between min-h-[540px] lg:min-h-[610px] rounded-3xl bg-white bg-grid-light p-6 sm:p-10 lg:p-12 border border-slate-200 shadow-2xl">
+        <!-- Cabeçalho -->
+        <div class="flex flex-wrap items-end justify-between gap-4 border-b border-slate-200 pb-4 mb-6">
+          <div>
+            <span class="inline-block text-xs font-bold uppercase tracking-wider text-royal-600 mb-1">03 • Análise de Parecer Técnico</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-navy-900">Top 5 Causas e Motivos Recorrentes</h2>
+          </div>
+          <span class="text-xs font-medium text-slate-500 bg-slate-100 px-3 py-1.5 rounded-full border border-slate-200">
+            Principais Padrões de Acionamento Identificados
+          </span>
+        </div>
+
+        <!-- Grid Superior (Ranks 1, 2 e 3) -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+          <!-- Rank 1 -->
+          <div class="rounded-2xl bg-slate-50 border border-slate-200 p-5 relative overflow-hidden hover:border-navy-900/40 transition-all">
+            <div class="flex items-center justify-between mb-3">
+              <span class="w-8 h-8 rounded-xl bg-navy-900 text-white font-display font-extrabold text-sm flex items-center justify-center shadow">1</span>
+              <svg class="w-5 h-5 text-navy-900/60" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
+            </div>
+            <h3 class="font-display font-bold text-base text-navy-900 mb-2 leading-snug">
+              Exigência, Divergência ou Vinculação de NF / S/N (CCe)
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Solicitações de NF de compra/importação, 2ª via e comprovação de vínculo do número de série à NF mediante Carta de Correção ou planilha descritiva.
+            </p>
+          </div>
+
+          <!-- Rank 2 -->
+          <div class="rounded-2xl bg-slate-50 border border-slate-200 p-5 relative overflow-hidden hover:border-royal-600/40 transition-all">
+            <div class="flex items-center justify-between mb-3">
+              <span class="w-8 h-8 rounded-xl bg-royal-600 text-white font-display font-extrabold text-sm flex items-center justify-center shadow">2</span>
+              <svg class="w-5 h-5 text-royal-600/70" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+            <h3 class="font-display font-bold text-base text-navy-900 mb-2 leading-snug">
+              Divergência ou Contestação de Prazo / Garantia Expirada
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Conflito entre contagem de 5 anos da fabricação e prazos estendidos (10 anos / +90 dias), além de equipamentos fora do prazo contratual.
+            </p>
+          </div>
+
+          <!-- Rank 3 -->
+          <div class="rounded-2xl bg-slate-50 border border-slate-200 p-5 relative overflow-hidden hover:border-solar-500/40 transition-all">
+            <div class="flex items-center justify-between mb-3">
+              <span class="w-8 h-8 rounded-xl bg-solar-500 text-white font-display font-extrabold text-sm flex items-center justify-center shadow">3</span>
+              <svg class="w-5 h-5 text-solar-600/70" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+              </svg>
+            </div>
+            <h3 class="font-display font-bold text-base text-navy-900 mb-2 leading-snug">
+              Falhas Técnicas, Alarmes e Defeitos em Campo
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Ocorrências de falha de relé, código <strong>IGFOL-F</strong>, alarme <strong>UNB_BUS</strong>, aquecimento em conectores MC4, equipamento desligado com cheiro de queimado e inversor offline/sem geração.
+            </p>
+          </div>
+        </div>
+
+        <!-- Grid Inferior (Ranks 4 e 5) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Rank 4 -->
+          <div class="rounded-2xl bg-gradient-to-r from-slate-50 to-white border border-slate-200 p-5 flex items-start gap-4 hover:border-royal-600/40 transition-all">
+            <span class="w-9 h-9 rounded-xl bg-navy-800 text-solar-400 font-display font-extrabold text-sm flex items-center justify-center shrink-0 shadow">4</span>
+            <div>
+              <h3 class="font-display font-bold text-base text-navy-900 mb-1.5">
+                Gestão de Aprovação, Substituição e Logística Reversa
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Acompanhamento de aprovação, negociação de modelos substitutos (<strong>Solplanet, Huawei, Auxsol</strong>), código de postagem/Termo de Ciência, descarte sem coleta e ajuda de custo.
+              </p>
+            </div>
+          </div>
+
+          <!-- Rank 5 -->
+          <div class="rounded-2xl bg-gradient-to-r from-slate-50 to-white border border-slate-200 p-5 flex items-start gap-4 hover:border-royal-600/40 transition-all">
+            <span class="w-9 h-9 rounded-xl bg-slate-700 text-white font-display font-extrabold text-sm flex items-center justify-center shrink-0 shadow">5</span>
+            <div>
+              <h3 class="font-display font-bold text-base text-navy-900 mb-1.5">
+                Encaminhamento ao Fabricante e Dúvidas de Processo
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Orientação de contato direto com o fabricante, solicitação de fotos, vídeos, medições CA/CC e diagramas unifilares.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- SLIDE 5: DIAGNÓSTICO TÉCNICO COMPARATIVO                              -->
+      <!-- ===================================================================== -->
+      <section data-slide="4" class="slide-panel flex-col justify-between min-h-[540px] lg:min-h-[610px] rounded-3xl bg-white bg-grid-light p-6 sm:p-10 lg:p-12 border border-slate-200 shadow-2xl">
+        <!-- Cabeçalho -->
+        <div class="flex flex-wrap items-end justify-between gap-4 border-b border-slate-200 pb-4 mb-6">
+          <div>
+            <span class="inline-block text-xs font-bold uppercase tracking-wider text-royal-600 mb-1">04 • Natureza das Ocorrências</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-navy-900">Diagnóstico Técnico: Defeito Real vs. Tratativa Administrativa</h2>
+          </div>
+          <span class="text-xs font-medium text-slate-500 bg-slate-100 px-3 py-1.5 rounded-full border border-slate-200">
+            Separação entre Ocorrência Física e Fluxo Documental/Prazo
+          </span>
+        </div>
+
+        <!-- Duas Colunas Comparativas -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 flex-1">
+          <!-- Coluna A: Defeito Real / Sintoma Técnico -->
+          <div class="rounded-2xl bg-gradient-to-b from-navy-900 to-navy-950 text-white p-6 sm:p-7 flex flex-col justify-between shadow-xl border border-navy-800">
+            <div>
+              <div class="flex items-center gap-3 mb-5 pb-4 border-b border-white/10">
+                <div class="w-11 h-11 rounded-2xl bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-amber-400 shrink-0">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                  </svg>
+                </div>
+                <div>
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-amber-400">Coluna A • Campo / Hardware</span>
+                  <h3 class="font-display text-lg sm:text-xl font-bold text-white">Defeito Real / Sintoma Técnico em Campo</h3>
+                </div>
+              </div>
+
+              <ul class="space-y-3.5 text-xs sm:text-sm text-slate-200">
+                <li class="flex items-start gap-3">
+                  <span class="w-2 h-2 rounded-full bg-amber-400 mt-1.5 shrink-0"></span>
+                  <span><strong>Falha de relé</strong> relatada em inversores da linha <strong>Canadian Solar</strong>.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="w-2 h-2 rounded-full bg-amber-400 mt-1.5 shrink-0"></span>
+                  <span>Código de erro <strong>IGFOL-F</strong> — falha de rastreamento de corrente na grade (<strong>Canadian</strong>).</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="w-2 h-2 rounded-full bg-amber-400 mt-1.5 shrink-0"></span>
+                  <span>Alarme <strong>UNB_BUS</strong> e aquecimento em conectores <strong>MC4</strong> (<strong>Solis</strong>).</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="w-2 h-2 rounded-full bg-amber-400 mt-1.5 shrink-0"></span>
+                  <span>Inversor desligado com <strong>cheiro de queimado</strong> e equipamento <strong>offline / sem geração</strong> (<strong>Solis / Canadian</strong>).</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Nota de Observação -->
+            <div class="mt-6 rounded-xl bg-amber-500/15 border border-amber-400/30 p-4 flex items-start gap-3">
+              <svg class="w-5 h-5 text-amber-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <p class="text-xs text-amber-100 leading-relaxed">
+                <strong>Observação:</strong> Nem todos resultam em troca em garantia — casos fora do prazo contratual são direcionados para reparo pago ou reposição.
+              </p>
+            </div>
+          </div>
+
+          <!-- Coluna B: Tratativa Documental, Fiscal, Prazo ou Regulatória -->
+          <div class="rounded-2xl bg-slate-50 border border-slate-200 p-6 sm:p-7 flex flex-col justify-between shadow-sm">
+            <div>
+              <div class="flex items-center gap-3 mb-5 pb-4 border-b border-slate-200">
+                <div class="w-11 h-11 rounded-2xl bg-royal-600/15 border border-royal-600/30 flex items-center justify-center text-royal-600 shrink-0">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                </div>
+                <div>
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-royal-600">Coluna B • Processos &amp; Compliance</span>
+                  <h3 class="font-display text-lg sm:text-xl font-bold text-navy-900">Tratativa Documental, Fiscal, Prazo ou Regulatória</h3>
+                </div>
+              </div>
+
+              <ul class="space-y-3.5 text-xs sm:text-sm text-slate-700">
+                <li class="flex items-start gap-3">
+                  <span class="w-2 h-2 rounded-full bg-royal-600 mt-1.5 shrink-0"></span>
+                  <span>Emissão e envio de <strong>NF de compra/importação</strong>, 2ª via e <strong>Carta de Correção (CCe)</strong> com vínculo de S/N.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="w-2 h-2 rounded-full bg-royal-600 mt-1.5 shrink-0"></span>
+                  <span>Esclarecimento de regras de prazo (<strong>5 vs. 10 anos</strong>, contagem de <strong>+90 dias</strong> e análise de garantia expirada).</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="w-2 h-2 rounded-full bg-royal-600 mt-1.5 shrink-0"></span>
+                  <span>Negociação de <strong>modelo substituto</strong>, logística reversa / descarte sem coleta e tratativas de ajuda de custo.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="w-2 h-2 rounded-full bg-royal-600 mt-1.5 shrink-0"></span>
+                  <span>Questão regulatória (parecer <strong>Portaria 258 / INMETRO</strong> em inversor Solis) e direcionamento direto ao fabricante.</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Selo resumo -->
+            <div class="mt-6 rounded-xl bg-royal-600/10 border border-royal-600/20 p-4 flex items-center justify-between">
+              <span class="text-xs font-semibold text-navy-900">Concentração elevada de esforço operacional</span>
+              <span class="text-xs font-bold text-royal-600 px-2.5 py-1 rounded-lg bg-white border border-royal-600/20">Fiscal &amp; Prazos</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- SLIDE 6: EVOLUÇÃO TEMPORAL (ABRIL A NOVEMBRO DE 2026)                 -->
+      <!-- ===================================================================== -->
+      <section data-slide="5" class="slide-panel flex-col justify-between min-h-[540px] lg:min-h-[610px] rounded-3xl bg-white bg-grid-light p-6 sm:p-10 lg:p-12 border border-slate-200 shadow-2xl">
+        <!-- Cabeçalho -->
+        <div class="flex flex-wrap items-end justify-between gap-4 border-b border-slate-200 pb-4 mb-5">
+          <div>
+            <span class="inline-block text-xs font-bold uppercase tracking-wider text-royal-600 mb-1">05 • Comportamento Mensal (n = 65 Registros Datados)</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-navy-900">Evolução Temporal (Abril a Novembro de 2026)</h2>
+          </div>
+          <div class="flex items-center gap-4 text-xs font-semibold">
+            <span class="flex items-center gap-1.5 text-navy-900"><span class="w-3 h-3 rounded-sm bg-navy-900 inline-block"></span> Canadian (38)</span>
+            <span class="flex items-center gap-1.5 text-solar-600"><span class="w-3 h-3 rounded-sm bg-solar-500 inline-block"></span> Solis (27)</span>
+          </div>
+        </div>
+
+        <!-- Gráfico Interativo de Barras Empilhadas + Linha de Tendência -->
+        <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4 sm:p-5 mb-5 relative">
+          <div class="w-full overflow-x-auto">
+            <svg id="temporal-chart" viewBox="0 0 820 265" class="w-full min-w-[620px] h-[235px] sm:h-[255px] overflow-visible">
+              <!-- Linhas de grade horizontais -->
+              <g stroke="#E2E8F0" stroke-dasharray="4 4" stroke-width="1">
+                <line x1="55" y1="215" x2="795" y2="215" stroke="#CBD5E1" stroke-dasharray="0" />
+                <line x1="55" y1="170" x2="795" y2="170" />
+                <line x1="55" y1="125" x2="795" y2="125" />
+                <line x1="55" y1="80" x2="795" y2="80" />
+                <line x1="55" y1="35" x2="795" y2="35" />
+              </g>
+              <!-- Rótulos eixo Y -->
+              <g fill="#64748B" font-size="11" font-weight="600" text-anchor="end">
+                <text x="45" y="219">0</text>
+                <text x="45" y="174">5</text>
+                <text x="45" y="129">10</text>
+                <text x="45" y="84">15</text>
+                <text x="45" y="39">20</text>
+              </g>
+              <!-- Barras e linha injetadas via JS -->
+              <g id="temporal-bars"></g>
+              <path id="temporal-trend-line" fill="none" stroke="#1D4ED8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+              <g id="temporal-dots"></g>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Cards de Insights Temporais -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <!-- Insight 1 -->
+          <div class="rounded-2xl bg-navy-900 text-white p-4 sm:p-5 border border-navy-800">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-solar-400">Pico Mensal</span>
+              <span class="text-xs font-extrabold px-2 py-0.5 rounded-full bg-solar-500/20 text-solar-300">Out / Nov 2026</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+              <strong>Outubro/2026</strong> concentrou <strong>30,8% (20 chamados)</strong> do volume datado, seguido por <strong>Novembro/2026</strong> com <strong>26,2% (17 chamados)</strong>.
+            </p>
+          </div>
+
+          <!-- Insight 2 -->
+          <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4 sm:p-5">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-royal-600">Aceleração no 2º Semestre</span>
+              <span class="text-xs font-extrabold px-2 py-0.5 rounded-full bg-royal-600/10 text-royal-600">93,8%</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+              <strong>93,8%</strong> dos registros datados (61 de 65 chamados) ocorreram entre <strong>julho e novembro de 2026</strong>.
+            </p>
+          </div>
+
+          <!-- Insight 3 -->
+          <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4 sm:p-5">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-solar-600">Picos Diários &amp; SMA</span>
+              <span class="text-xs font-extrabold px-2 py-0.5 rounded-full bg-solar-500/15 text-solar-600">Out &amp; Nov</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+              Destaques em <strong>28/10 e 29/10/2026</strong> (3 chamados/dia na linha Solis) e concentração de movimentações <strong>SMA</strong> em novembro/2026 (16/11, 18/11 e 30/11).
+            </p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Tooltip Flutuante para Gráficos -->
+  <div id="chart-tooltip" class="fixed z-50 pointer-events-none hidden rounded-xl bg-navy-950/95 text-white px-3.5 py-2.5 text-xs shadow-xl border border-slate-700 backdrop-blur-md"></div>
+
+  <!-- Barra Inferior de Navegação -->
+  <footer id="bottom-chrome" class="bg-navy-900/95 backdrop-blur-md border-t border-slate-800/80 text-white py-3 px-4 sm:px-6">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
+      <!-- Dica de Teclado -->
+      <div class="hidden sm:flex items-center gap-2 text-xs text-slate-400">
+        <span>Use as setas</span>
+        <kbd class="px-2 py-0.5 rounded bg-slate-800 border border-slate-700 text-slate-200 font-mono text-[11px]">&larr;</kbd>
+        <kbd class="px-2 py-0.5 rounded bg-slate-800 border border-slate-700 text-slate-200 font-mono text-[11px]">&rarr;</kbd>
+        <span>para navegar</span>
+      </div>
+
+      <!-- Indicador de Pontos (Mobile / Tablet) -->
+      <div class="flex items-center gap-2" id="slide-dots">
+        <button onclick="goToSlide(0)" aria-label="Ir para slide 1" class="slide-dot w-2.5 h-2.5 rounded-full transition-all cursor-pointer"></button>
+        <button onclick="goToSlide(1)" aria-label="Ir para slide 2" class="slide-dot w-2.5 h-2.5 rounded-full transition-all cursor-pointer"></button>
+        <button onclick="goToSlide(2)" aria-label="Ir para slide 3" class="slide-dot w-2.5 h-2.5 rounded-full transition-all cursor-pointer"></button>
+        <button onclick="goToSlide(3)" aria-label="Ir para slide 4" class="slide-dot w-2.5 h-2.5 rounded-full transition-all cursor-pointer"></button>
+        <button onclick="goToSlide(4)" aria-label="Ir para slide 5" class="slide-dot w-2.5 h-2.5 rounded-full transition-all cursor-pointer"></button>
+        <button onclick="goToSlide(5)" aria-label="Ir para slide 6" class="slide-dot w-2.5 h-2.5 rounded-full transition-all cursor-pointer"></button>
+      </div>
+
+      <!-- Controles Anterior / Contador / Próximo -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button id="prev-btn" onclick="prevSlide()" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 disabled:opacity-40 disabled:cursor-not-allowed text-xs sm:text-sm font-semibold text-white border border-slate-700 transition-all cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+          </svg>
+          <span>Anterior</span>
+        </button>
+
+        <div id="slide-counter" class="px-3 py-1.5 rounded-xl bg-navy-950 border border-slate-800 font-display font-bold text-xs sm:text-sm text-solar-400 min-w-[64px] text-center">
+          1 / 6
+        </div>
+
+        <button id="next-btn" onclick="nextSlide()" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-royal-600 hover:bg-royal-700 disabled:opacity-40 disabled:cursor-not-allowed text-xs sm:text-sm font-semibold text-white shadow-md shadow-royal-600/25 transition-all cursor-pointer">
+          <span>Próximo</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // DADOS CONSOLIDADOS DA APRESENTAÇÃO (100% INVERSORES)
+    // =========================================================================
+    const manufacturerData = [
+      { name: 'Canadian Solar', count: 38, pct: '48,7%', color: '#0B1F3A' },
+      { name: 'Inversores Solis', count: 27, pct: '34,6%', color: '#1D4ED8' },
+      { name: 'Inversores SMA', count: 13, pct: '16,7%', color: '#0EA5E9' }
+    ];
+
+    const temporalData = [
+      { month: 'Abr/26', fullMonth: 'Abr/2026', total: 2, pct: '3,1%', canadian: 2, solis: 0, peak: false },
+      { month: 'Mai/26', fullMonth: 'Mai/2026', total: 2, pct: '3,1%', canadian: 0, solis: 2, peak: false },
+      { month: 'Jun/26', fullMonth: 'Jun/2026', total: 0, pct: '0,0%', canadian: 0, solis: 0, peak: false },
+      { month: 'Jul/26', fullMonth: 'Jul/2026', total: 8, pct: '12,3%', canadian: 7, solis: 1, peak: false },
+      { month: 'Ago/26', fullMonth: 'Ago/2026', total: 13, pct: '20,0%', canadian: 9, solis: 4, peak: false },
+      { month: 'Set/26', fullMonth: 'Set/2026', total: 3, pct: '4,6%', canadian: 3, solis: 0, peak: false },
+      { month: 'Out/26', fullMonth: 'Out/2026', total: 20, pct: '30,8%', canadian: 11, solis: 9, peak: true },
+      { month: 'Nov/26', fullMonth: 'Nov/2026', total: 17, pct: '26,2%', canadian: 6, solis: 11, peak: false }
+    ];
+
+    // =========================================================================
+    // ESTADO E CONTROLE DE SLIDES
+    // =========================================================================
+    let currentSlide = 0;
+    const totalSlides = 6;
+    const slides = document.querySelectorAll('.slide-panel');
+    const navPills = document.querySelectorAll('.nav-pill');
+    const slideDots = document.querySelectorAll('.slide-dot');
+    const progressBar = document.getElementById('progress-bar');
+    const slideCounter = document.getElementById('slide-counter');
+    const prevBtn = document.getElementById('prev-btn');
+    const nextBtn = document.getElementById('next-btn');
+
+    function updateSlideUI() {
+      slides.forEach((panel, idx) => {
+        panel.classList.toggle('active', idx === currentSlide);
+      });
+
+      navPills.forEach((pill, idx) => {
+        if (idx === currentSlide) {
+          pill.className = 'nav-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-royal-600 text-white shadow transition-all cursor-pointer';
+        } else {
+          pill.className = 'nav-pill px-3 py-1.5 rounded-lg text-xs font-medium text-slate-300 hover:text-white hover:bg-slate-800/80 transition-all cursor-pointer';
+        }
+      });
+
+      slideDots.forEach((dot, idx) => {
+        if (idx === currentSlide) {
+          dot.className = 'slide-dot w-6 h-2.5 rounded-full bg-solar-400 transition-all cursor-pointer';
+        } else {
+          dot.className = 'slide-dot w-2.5 h-2.5 rounded-full bg-slate-600 hover:bg-slate-400 transition-all cursor-pointer';
+        }
+      });
+
+      const progressPct = ((currentSlide + 1) / totalSlides) * 100;
+      progressBar.style.width = `${progressPct}%`;
+      slideCounter.textContent = `${currentSlide + 1} / ${totalSlides}`;
+
+      prevBtn.disabled = currentSlide === 0;
+      nextBtn.disabled = currentSlide === totalSlides - 1;
+    }
+
+    function goToSlide(index) {
+      if (index >= 0 && index < totalSlides) {
+        currentSlide = index;
+        updateSlideUI();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function nextSlide() {
+      if (currentSlide < totalSlides - 1) {
+        goToSlide(currentSlide + 1);
+      }
+    }
+
+    function prevSlide() {
+      if (currentSlide > 0) {
+        goToSlide(currentSlide - 1);
+      }
+    }
+
+    // Navegação por teclado (Setas e Espaço)
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'PageDown') {
+        nextSlide();
+      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+        prevSlide();
+      }
+    });
+
+    // Suporte a gestos de deslize (Swipe) em telas sensíveis ao toque
+    let touchStartX = 0;
+    let touchEndX = 0;
+    const deckViewport = document.getElementById('deck-viewport');
+
+    deckViewport.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    deckViewport.addEventListener('touchend', (e) => {
+      touchEndX = e.changedTouches[0].screenX;
+      const diff = touchStartX - touchEndX;
+      if (Math.abs(diff) > 55) {
+        if (diff > 0) nextSlide();
+        else prevSlide();
+      }
+    }, { passive: true });
+
+    // =========================================================================
+    // MODO TELA CHEIA (FULLSCREEN API)
+    // =========================================================================
+    function toggleFullscreen() {
+      try {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen().catch(() => {});
+        } else {
+          document.exitFullscreen().catch(() => {});
+        }
+      } catch (err) {
+        console.warn('Tela cheia indisponível neste contexto:', err);
+      }
+    }
+
+    document.addEventListener('fullscreenchange', () => {
+      const isFs = !!document.fullscreenElement;
+      document.getElementById('fs-icon-expand').classList.toggle('hidden', isFs);
+      document.getElementById('fs-icon-compress').classList.toggle('hidden', !isFs);
+      document.getElementById('fs-label').textContent = isFs ? 'Sair da Tela Cheia' : 'Modo Tela Cheia';
+    });
+
+    // =========================================================================
+    // RENDERIZAÇÃO DO GRÁFICO DONUT (SLIDE 3)
+    // =========================================================================
+    function renderDonutChart() {
+      const container = document.getElementById('donut-segments');
+      if (!container) return;
+
+      const total = 78;
+      const radius = 88;
+      const circumference = 2 * Math.PI * radius;
+      let accumulatedPct = 0;
+
+      container.innerHTML = '';
+
+      manufacturerData.forEach((item, index) => {
+        const fraction = item.count / total;
+        const dashLength = fraction * circumference;
+        const dashOffset = -accumulatedPct * circumference;
+        accumulatedPct += fraction;
+
+        const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        circle.setAttribute('cx', '130');
+        circle.setAttribute('cy', '130');
+        circle.setAttribute('r', radius);
+        circle.setAttribute('fill', 'none');
+        circle.setAttribute('stroke', item.color);
+        circle.setAttribute('stroke-width', '34');
+        circle.setAttribute('stroke-dasharray', `${dashLength} ${circumference}`);
+        circle.setAttribute('stroke-dashoffset', dashOffset);
+        circle.setAttribute('transform', 'rotate(-90 130 130)');
+        circle.setAttribute('class', 'donut-segment');
+        circle.setAttribute('data-donut-idx', index);
+
+        circle.addEventListener('mouseenter', () => highlightDonut(index));
+        circle.addEventListener('mouseleave', resetDonut);
+        circle.addEventListener('click', () => highlightDonut(index));
+
+        container.appendChild(circle);
+      });
+    }
+
+    function highlightDonut(idx) {
+      const item = manufacturerData[idx];
+      if (!item) return;
+
+      document.querySelectorAll('.donut-segment').forEach((seg, i) => {
+        seg.style.opacity = i === idx ? '1' : '0.45';
+        seg.classList.toggle('highlighted', i === idx);
+      });
+
+      document.getElementById('donut-center-label').textContent = item.name;
+      document.getElementById('donut-center-value').textContent = item.count;
+      document.getElementById('donut-center-value').style.color = item.color;
+      document.getElementById('donut-center-sub').textContent = `${item.pct} do total`;
+    }
+
+    function resetDonut() {
+      document.querySelectorAll('.donut-segment').forEach((seg) => {
+        seg.style.opacity = '1';
+        seg.classList.remove('highlighted');
+      });
+
+      document.getElementById('donut-center-label').textContent = 'Total Geral';
+      document.getElementById('donut-center-value').textContent = '78';
+      document.getElementById('donut-center-value').style.color = '#0B1F3A';
+      document.getElementById('donut-center-sub').textContent = '100% Inversores';
+    }
+
+    // =========================================================================
+    // RENDERIZAÇÃO DO GRÁFICO TEMPORAL INTERATIVO (SLIDE 6)
+    // =========================================================================
+    function renderTemporalChart() {
+      const barsGroup = document.getElementById('temporal-bars');
+      const trendPath = document.getElementById('temporal-trend-line');
+      const dotsGroup = document.getElementById('temporal-dots');
+      const tooltip = document.getElementById('chart-tooltip');
+
+      if (!barsGroup) return;
+
+      const startX = 95;
+      const stepX = 94;
+      const baseY = 215;
+      const scaleY = 9; // 20 chamados * 9px = 180px (topo em Y=35)
+      const barWidth = 44;
+
+      let pathD = '';
+
+      temporalData.forEach((d, idx) => {
+        const centerX = startX + idx * stepX;
+        const barX = centerX - barWidth / 2;
+
+        const canadianH = d.canadian * scaleY;
+        const solisH = d.solis * scaleY;
+        const totalH = d.total * scaleY;
+        const topY = baseY - totalH;
+
+        // Grupo da coluna
+        const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+        g.setAttribute('class', 'bar-group');
+
+        // Área invisível de hover ampliada
+        const hitRect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+        hitRect.setAttribute('x', centerX - 36);
+        hitRect.setAttribute('y', 25);
+        hitRect.setAttribute('width', 72);
+        hitRect.setAttribute('height', 210);
+        hitRect.setAttribute('fill', 'transparent');
+        g.appendChild(hitRect);
+
+        // Barra Canadian (base)
+        if (d.canadian > 0) {
+          const rectCan = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+          rectCan.setAttribute('x', barX);
+          rectCan.setAttribute('y', baseY - canadianH);
+          rectCan.setAttribute('width', barWidth);
+          rectCan.setAttribute('height', canadianH);
+          rectCan.setAttribute('rx', d.solis === 0 ? '6' : '2');
+          rectCan.setAttribute('fill', '#0B1F3A');
+          rectCan.setAttribute('class', 'bar-rect');
+          g.appendChild(rectCan);
+        }
+
+        // Barra Solis (empilhada acima da Canadian)
+        if (d.solis > 0) {
+          const rectSol = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+          rectSol.setAttribute('x', barX);
+          rectSol.setAttribute('y', topY);
+          rectSol.setAttribute('width', barWidth);
+          rectSol.setAttribute('height', solisH);
+          rectSol.setAttribute('rx', '6');
+          rectSol.setAttribute('fill', '#0EA5E9');
+          rectSol.setAttribute('class', 'bar-rect');
+          g.appendChild(rectSol);
+        }
+
+        // Destaque visual de Pico Mensal (Out/26)
+        if (d.peak) {
+          const badge = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+          badge.setAttribute('x', centerX - 24);
+          badge.setAttribute('y', topY - 34);
+          badge.setAttribute('width', 48);
+          badge.setAttribute('height', 16);
+          badge.setAttribute('rx', '8');
+          badge.setAttribute('fill', '#1D4ED8');
+          g.appendChild(badge);
+
+          const badgeText = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+          badgeText.setAttribute('x', centerX);
+          badgeText.setAttribute('y', topY - 23);
+          badgeText.setAttribute('text-anchor', 'middle');
+          badgeText.setAttribute('fill', '#FFFFFF');
+          badgeText.setAttribute('font-size', '9');
+          badgeText.setAttribute('font-weight', '700');
+          badgeText.textContent = 'PICO';
+          g.appendChild(badgeText);
+        }
+
+        // Rótulo de valor acima da barra
+        const valText = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        valText.setAttribute('x', centerX);
+        valText.setAttribute('y', topY - 7);
+        valText.setAttribute('text-anchor', 'middle');
+        valText.setAttribute('fill', d.peak ? '#1D4ED8' : '#0F172A');
+        valText.setAttribute('font-size', '12');
+        valText.setAttribute('font-weight', '800');
+        valText.textContent = `${d.total}`;
+        g.appendChild(valText);
+
+        // Rótulo do mês no eixo X
+        const monthText = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        monthText.setAttribute('x', centerX);
+        monthText.setAttribute('y', 236);
+        monthText.setAttribute('text-anchor', 'middle');
+        monthText.setAttribute('fill', d.peak ? '#1D4ED8' : '#334155');
+        monthText.setAttribute('font-size', '12');
+        monthText.setAttribute('font-weight', d.peak ? '800' : '600');
+        monthText.textContent = d.month;
+        g.appendChild(monthText);
+
+        // Percentual abaixo do mês
+        const pctText = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        pctText.setAttribute('x', centerX);
+        pctText.setAttribute('y', 251);
+        pctText.setAttribute('text-anchor', 'middle');
+        pctText.setAttribute('fill', '#64748B');
+        pctText.setAttribute('font-size', '10');
+        pctText.setAttribute('font-weight', '500');
+        pctText.textContent = d.pct;
+        g.appendChild(pctText);
+
+        // Eventos do Tooltip Interativo
+        const showTooltip = (e) => {
+          tooltip.innerHTML = `
+            <div class="font-display font-bold text-solar-400 mb-1">${d.fullMonth} ${d.peak ? '• Pico Mensal' : ''}</div>
+            <div class="flex justify-between gap-4 text-slate-200">
+              <span>Total:</span>
+              <span class="font-bold text-white">${d.total} chamados (${d.pct})</span>
+            </div>
+            <div class="flex justify-between gap-4 text-slate-300 mt-0.5">
+              <span>Canadian Solar:</span>
+              <span class="font-semibold text-white">${d.canadian}</span>
+            </div>
+            <div class="flex justify-between gap-4 text-slate-300">
+              <span>Inversores Solis:</span>
+              <span class="font-semibold text-solar-300">${d.solis}</span>
+            </div>
+          `;
+          tooltip.classList.remove('hidden');
+          moveTooltip(e);
+        };
+
+        const moveTooltip = (e) => {
+          const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+          const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+          const offsetX = clientX + 16 + 210 > window.innerWidth ? -215 : 14;
+          tooltip.style.left = `${clientX + offsetX}px`;
+          tooltip.style.top = `${Math.max(12, clientY - 55)}px`;
+        };
+
+        const hideTooltip = () => {
+          tooltip.classList.add('hidden');
+        };
+
+        g.addEventListener('mouseenter', showTooltip);
+        g.addEventListener('mousemove', moveTooltip);
+        g.addEventListener('mouseleave', hideTooltip);
+        g.addEventListener('touchstart', showTooltip, { passive: true });
+        g.addEventListener('touchend', hideTooltip, { passive: true });
+
+        barsGroup.appendChild(g);
+
+        // Linha e pontos de tendência
+        pathD += `${idx === 0 ? 'M' : 'L'} ${centerX} ${topY} `;
+
+        const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        dot.setAttribute('cx', centerX);
+        dot.setAttribute('cy', topY);
+        dot.setAttribute('r', d.peak ? '5.5' : '4');
+        dot.setAttribute('fill', '#FFFFFF');
+        dot.setAttribute('stroke', '#1D4ED8');
+        dot.setAttribute('stroke-width', '2.5');
+        dot.setAttribute('class', 'pointer-events-none');
+        dotsGroup.appendChild(dot);
+      });
+
+      trendPath.setAttribute('d', pathD.trim());
+    }
+
+    // Inicialização ao carregar
+    window.addEventListener('DOMContentLoaded', () => {
+      renderDonutChart();
+      renderTemporalChart();
+      updateSlideUI();
+    });
+  </script>
+</body>
+</html>
